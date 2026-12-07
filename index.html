@@ -17,10 +17,13 @@
 :root{color-scheme:light;--bg:#eef2f6;--navy:#10283f;--navy-2:#21507f;--green:#16b46c;--ink-2:#55687b;--line:#10283f;--card-line:#c3cfdb;--frame:#9cadbf}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:var(--bg);background-image:radial-gradient(120% 95% at 50% 46%,#fbfcfd 0%,#f1f4f8 58%,#e4eaf0 100%);font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--bg);background-image:radial-gradient(120% 95% at 50% 46%,#fbfcfd 0%,#f1f4f8 58%,#e4eaf0 100%);font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);-webkit-tap-highlight-color:transparent}
 svg{display:block;height:auto;user-select:none;-webkit-user-select:none}
-.w svg{width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9))}
-.t svg{width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16))}
+.w svg{width:min(100%,calc(100vh*16/9));width:min(100%,calc(100dvh*16/9))}
+.t svg{width:min(100%,calc(100vh*9/16));width:min(100%,calc(100dvh*9/16))}
+body{scrollbar-width:none}
+body::-webkit-scrollbar{display:none}
+.slide{width:100%}
 text{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
 .frame{fill:#ffffff;fill-opacity:.38;stroke:var(--frame);stroke-width:1.6;stroke-dasharray:9 7}
 .legend{font-size:17px;font-weight:500;fill:var(--ink-2)}
@@ -55,11 +58,45 @@ text{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
 @keyframes show{from{opacity:0}to{opacity:1}}
 .intro .in{animation:rise .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms)}
 .intro .rails{animation:show .8s cubic-bezier(.16,1,.3,1) .75s both}
-@media (prefers-reduced-motion:reduce){.intro .in,.intro .rails{animation:none}.edge,.node,.box,.hl{transition:none}}
+@media (prefers-reduced-motion:reduce){.intro .in,.intro .rails{animation:none}.edge,.node,.box,.hl{transition:none}body{scroll-behavior:auto}}
+/* dois slides: o fluxo e, embaixo, as VMs do deploy */
+.slide{height:100vh;height:100dvh;display:grid;place-items:center;scroll-snap-align:start;position:relative;overflow:hidden}
+.jump{position:absolute;right:16px;bottom:14px;font:500 14px Outfit,system-ui,sans-serif;color:var(--navy);background:rgba(255,255,255,.75);border:1px solid var(--card-line);border-radius:999px;padding:7px 15px;text-decoration:none}
+.jump:hover{border-color:#6f8399}
+.jump:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.v-title{font-size:30px;font-weight:600;fill:var(--navy)}
+.v-sub{font-size:17px;font-weight:500;fill:var(--ink-2)}
+.v-host{font-size:17px;font-weight:600;fill:var(--navy)}
+.v-net{font-size:15px;font-weight:500;fill:var(--ink-2)}
+.v-card{fill:#ffffff;stroke:var(--card-line);stroke-width:1.6}
+.v-name{font-size:24px;font-weight:600;fill:var(--navy)}
+.v-ip{font-size:15px;font-weight:500;fill:var(--ink-2)}
+.v-spec{font-size:22px;font-weight:600;fill:#0d8a58}
+.v-run{font-size:15px;font-weight:500;fill:var(--navy)}
+.v-why{font-size:14px;font-weight:500;fill:var(--ink-2)}
+.v-small{font-size:13px;font-weight:500;fill:var(--ink-2)}
+.v-val{font-size:13px;font-weight:600;fill:var(--navy)}
+.v-track{fill:#e3e9ef}
+.v-chip{fill:#e7f7ef;stroke:var(--green);stroke-width:1.2}
+.v-chip-t{font-size:12px;font-weight:600;fill:#0d7a4e}
+.v-port{font-size:14px;font-weight:600;fill:var(--navy-2)}
+.v-rail{fill:none;stroke:var(--line);stroke-width:2.2;stroke-opacity:.5;stroke-linecap:round;stroke-linejoin:round}
+.v-rail.ci{stroke:#12ab6d;stroke-opacity:.85}
+.v-rail.mon{stroke:var(--navy-2);stroke-opacity:.55;stroke-dasharray:3 6}
+.v-label{font-size:14px;font-weight:500;fill:var(--ink-2)}
+.v-total{font-size:16px;font-weight:500;fill:var(--ink-2)}
+.v-total b{font-weight:600}
 </style>
 </head>
 <body class="w">
+<section class="slide" id="fluxo">
 <svg id="flow" role="group" aria-label="Fluxo do AkaVision: problema do cliente, requisitos, product backlog, sprint backlog e version control dentro do desenvolvimento; depois CI com Teste, Deploy nas VMs e Observability"></svg>
+<a class="jump" href="#deploy-vms">As VMs do deploy ↓</a>
+</section>
+<section class="slide" id="deploy-vms">
+<svg id="vmsvg" role="img" aria-label="Deploy: 5 VMs no VirtualBox de um PC com Ryzen 5 1400 e 16 GB. Front 1 vCPU e 1 GB, back 2 vCPU e 2 GB, IA 4 vCPU e 5 GB, banco 1 vCPU e 1,5 GB, monitor 1 vCPU e 1 GB, todas na rede NAT akavision-net"></svg>
+<a class="jump" href="#fluxo">↑ Fluxo</a>
+</section>
 <script>
 {
 // w: slide deitado 1600x900; t: celular em pé 900x1600
@@ -77,7 +114,7 @@ vc:{kind:'dev',title:['Version','control'],sub:'GitHub',w:[765,380],t:[520,790]}
 ci:{kind:'core',tone:'green',icon:'ci',title:['CI'],sub:'GitHub Actions e Sonar',w:[985,380],t:[520,1000]},
 te:{kind:'core',tone:'navy',icon:'test',title:['Teste'],sub:'Unitário e integração',w:[985,600],t:[232,1000]},
 dep:{kind:'core',tone:'green',icon:'deploy',title:['Deploy'],sub:'Automático na develop',w:[1220,380],t:[520,1200]},
-vms:{kind:'support',tone:'green',title:['VMs'],sub:'back, front, IA, monitor',w:[1220,600],t:[232,1200]},
+vms:{kind:'support',tone:'green',title:['VMs'],sub:'5 VMs no VirtualBox',w:[1220,600],t:[232,1200]},
 obs:{kind:'core',tone:'green',icon:'obs',title:['Observability'],sub:'Prometheus e Grafana',w:[1458,380],t:[520,1410]}
 };
 const RAMP={ci:['#0d9a6a','#12ab6d'],dep:['#12ab6d','#19bd74'],obs:['#19bd74','#3dd18b'],te:['#15365a','#21507f']};
@@ -208,7 +245,7 @@ if(push&&location.hash.slice(1)!==(id==='geral'?'':id)){try{history.replaceState
 }
 function stepBy(n){go(ORDER[(ORDER.indexOf(cur)+n+ORDER.length)%ORDER.length]);}
 function fromHash(){const h=location.hash.slice(1);go(NODES[h]?h:'geral',false);}
-svg.addEventListener('click',ev=>{const g=ev.target.closest('.node');go(g&&g.dataset.id!==cur?g.dataset.id:'geral');});
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.node');go(g&&g.dataset.id!==cur?g.dataset.id:'geral');if(g&&g.dataset.id==='vms') document.getElementById('deploy-vms').scrollIntoView();});
 svg.addEventListener('keydown',ev=>{const g=ev.target.closest('.node');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();go(g.dataset.id===cur?'geral':g.dataset.id);}});
 document.addEventListener('keydown',ev=>{
 if(ev.altKey||ev.ctrlKey||ev.metaKey) return;
@@ -220,6 +257,110 @@ addEventListener('hashchange',fromHash);
 addEventListener('resize',()=>{if(pick()!==L) draw();});
 const ready=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('600 21px Outfit'),document.fonts.load('500 14px Outfit')]).catch(()=>{}):Promise.resolve();
 Promise.race([ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{draw();fromHash();});
+}
+</script>
+<script>
+{
+// Slide 2: as 5 VMs do deploy, com a configuração de cada uma neste PC.
+// pico = memória usada no pico, medida no teste da pergunta à IA (cada VM sozinha, sem memória de troca)
+const VM={
+front:{nome:'Front',ip:'10.10.10.6',spec:'1 vCPU · 1 GB',roda:'nginx com o site (Vue)',porque:'só entrega arquivos prontos',pico:'291 MB',pct:30,disco:'disco 80 GB · usa 15',ci:true,cor:'#16b46c'},
+back:{nome:'Back',ip:'10.10.10.5',spec:'2 vCPU · 2 GB',roda:'Django + gunicorn (3 × 4)',porque:'login, upload e rede neural',pico:'661 MB',pct:40,disco:'disco 80 GB · usa 16',ci:true,cor:'#16b46c'},
+ia:{nome:'IA',ip:'10.10.10.7',spec:'4 vCPU · 5 GB',roda:'Ollama: bge-m3 e qwen2.5:3b',porque:'os 2 modelos ocupam ~4 GB',pico:'3.941 MB',pct:90,disco:'disco 80 GB · usa 21',cor:'#21507f'},
+banco:{nome:'Banco',ip:'10.10.10.8',spec:'1 vCPU · 1,5 GB',roda:'2 Postgres em Docker',porque:'documentos e usuários',pico:'469 MB',pct:32,disco:'disco 80 GB · usa 15',cor:'#21507f'},
+mon:{nome:'Monitor',ip:'10.10.10.9',spec:'1 vCPU · 1 GB',roda:'Prometheus e Grafana',porque:'vigia as outras 4 VMs',pico:'656 MB',pct:68,disco:'disco 20 GB · usa 5',cor:'#8a9bb0'}
+};
+const LAY={
+w:{box:[1600,900],cw:280,ch:250,
+ title:[230,58],sub:[230,92],host:[[230,136,'PC do grupo · AMD Ryzen 5 1400 (4 núcleos, 8 threads) · 16 GB de RAM · SSD · Windows 10 + VirtualBox 7.2']],
+ frame:[230,152,1340,690],net:[256,190],
+ pos:{front:[420,345],back:[770,345],ia:[1120,345],banco:[770,700],mon:[1410,700]},
+ actor:[115,345],gh:[115,700],
+ rails:[
+  {c:'',p:[[166,345],[275,345]],tip:1,port:['8080',222,333]},
+  {c:'',p:[[565,345],[625,345]],tip:1,port:['8000',595,333]},
+  {c:'',p:[[915,345],[975,345]],tip:1,port:['11434',945,333]},
+  {c:'',p:[[770,475],[770,570]],tip:1,port:['5432',758,560,'end']},
+  {c:'ci',p:[[115,648],[115,497],[380,497],[380,475]],tip:1},
+  {c:'ci',p:[[380,497],[730,497],[730,475]],tip:1},
+  {c:'mon',p:[[1410,570],[1410,532],[460,532],[460,475]],tip:1},
+  {c:'mon',p:[[810,532],[810,475]],tip:1},
+  {c:'mon',p:[[810,532],[810,570]],tip:1},
+  {c:'mon',p:[[1120,532],[1120,475]],tip:1}],
+ netText:'Rede NAT akavision-net · 10.10.10.0/24 · cada VM só aceita quem precisa dela',
+ labels:[['deploy',127,578,'start'],['automático',127,597,'start'],['o monitor lê cada VM a cada 15 s',930,556,'start']],
+ total:[[230,876,'Total: <b>10,5 GB</b> dos 16 GB (sobram 5,5 GB para o Windows) · <b>9 vCPUs</b> nas 8 threads do processador']]},
+t:{box:[900,1600],cw:380,ch:250,
+ title:[30,64],sub:[30,98],host:[[30,140,'PC do grupo · Ryzen 5 1400 · 16 GB · SSD'],[30,164,'Windows 10 + VirtualBox 7.2']],
+ frame:[25,186,850,1300],net:[50,224],
+ pos:{front:[560,345],back:[560,640],ia:[240,990],banco:[660,990],mon:[450,1330]},
+ actor:[130,345],gh:[150,640],
+ rails:[
+  {c:'',p:[[176,345],[365,345]],tip:1,port:['8080',270,333]},
+  {c:'',p:[[560,475],[560,510]],tip:1,port:['8000',572,500,'start']},
+  {c:'',p:[[520,770],[520,815],[240,815],[240,860]],tip:1,port:['11434',252,850,'start']},
+  {c:'',p:[[600,770],[600,815],[660,815],[660,860]],tip:1,port:['5432',672,850,'start']},
+  {c:'ci',p:[[240,640],[365,640]],tip:1},
+  {c:'ci',p:[[300,640],[300,420],[365,420]],tip:1},
+  {c:'mon',p:[[450,1200],[450,1160],[240,1160],[240,1120]],tip:1},
+  {c:'mon',p:[[450,1160],[660,1160],[660,1120]],tip:1},
+  {c:'mon',p:[[645,1330],[866,1330],[866,345],[755,345]],tip:1},
+  {c:'mon',p:[[866,640],[755,640]],tip:1}],
+ netText:'Rede NAT akavision-net · 10.10.10.0/24',
+ labels:[['deploy',245,662,'start'],['lê cada VM a cada 15 s',470,1190,'start']],
+ total:[[30,1530,'Total: <b>10,5 GB</b> dos 16 GB'],[30,1556,'<b>9 vCPUs</b> nas 8 threads do processador']]}
+};
+const f1=n=>Math.round(n*10)/10;
+function rounded(pts,r=12){
+let d=`M${pts[0][0]},${pts[0][1]}`;
+for(let i=1;i<pts.length-1;i++){
+const p0=pts[i-1],p1=pts[i],p2=pts[i+1];
+const d1=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),d2=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),k=Math.min(r,d1/2,d2/2);
+d+=`L${f1(p1[0]+(p0[0]-p1[0])*k/d1)},${f1(p1[1]+(p0[1]-p1[1])*k/d1)}Q${p1[0]},${p1[1]} ${f1(p1[0]+(p2[0]-p1[0])*k/d2)},${f1(p1[1]+(p2[1]-p1[1])*k/d2)}`;
+}
+const e=pts[pts.length-1];
+return d+`L${e[0]},${e[1]}`;
+}
+const PERSON='<circle cx="12" cy="7.5" r="3.6"/><path d="M4.8 20.5a7.2 7.2 0 0 1 14.4 0"/>';
+const CI='<path d="M20 12a8 8 0 0 1-13.7 5.6"/><path d="M4 12a8 8 0 0 1 13.7-5.6"/><path d="M18 2.8v4h-4"/><path d="M6 21.2v-4h4"/>';
+const bold=s=>s.replace(/<b>(.*?)<\/b>/g,'<tspan font-weight="600" fill="#10283f">$1</tspan>');
+function card(id,L){
+const v=VM[id],[cx,cy]=L.pos[id],w=L.cw,h=L.ch,x=cx-w/2,y=cy-h/2,bw=w-44;
+let s=`<rect class="v-card" x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/>`;
+s+=`<clipPath id="vc-${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/></clipPath><rect x="${x}" y="${y}" width="${w}" height="6" fill="${v.cor}" clip-path="url(#vc-${id})"/>`;
+s+=`<text class="v-name" x="${x+22}" y="${y+44}">${v.nome}</text><text class="v-ip" x="${x+w-22}" y="${y+44}" text-anchor="end">${v.ip}</text>`;
+s+=`<text class="v-spec" x="${x+22}" y="${y+84}">${v.spec}</text>`;
+s+=`<text class="v-run" x="${x+22}" y="${y+114}">${v.roda}</text><text class="v-why" x="${x+22}" y="${y+137}">${v.porque}</text>`;
+s+=`<text class="v-small" x="${x+22}" y="${y+174}">pico de memória medido</text><text class="v-val" x="${x+w-22}" y="${y+174}" text-anchor="end">${v.pico} · ${v.pct}%</text>`;
+s+=`<rect class="v-track" x="${x+22}" y="${y+183}" width="${bw}" height="10" rx="5"/><rect x="${x+22}" y="${y+183}" width="${f1(bw*v.pct/100)}" height="10" rx="5" fill="${v.pct>=85?'#e0a030':'#16b46c'}"/>`;
+s+=`<text class="v-small" x="${x+22}" y="${y+226}">${v.disco}</text>`;
+if(v.ci) s+=`<rect class="v-chip" x="${x+w-112}" y="${y+210}" width="90" height="22" rx="11"/><text class="v-chip-t" x="${x+w-67}" y="${y+225}" text-anchor="middle">deploy CI</text>`;
+return s;
+}
+const svg=document.getElementById('vmsvg');
+let atual='';
+function desenhar(){
+const k=innerWidth<700&&innerHeight>innerWidth?'t':'w';
+if(k===atual) return;
+atual=k;
+const L=LAY[k],[W,H]=L.box,[fx,fy,fw,fh]=L.frame;
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+let s=`<defs><marker id="vt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#10283f" fill-opacity=".55"/></marker><marker id="vtg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#12ab6d"/></marker><marker id="vtm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#21507f" fill-opacity=".6"/></marker></defs>`;
+s+=`<text class="v-title" x="${L.title[0]}" y="${L.title[1]}">Deploy: 5 VMs num PC só</text><text class="v-sub" x="${L.sub[0]}" y="${L.sub[1]}">Cada VM com o mínimo que o seu papel precisa</text>`;
+L.host.forEach(([x,y,t],i)=>{s+=`<text class="${i?'v-net':'v-host'}" x="${x}" y="${y}">${t}</text>`;});
+s+=`<rect class="frame" x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="22"/><text class="v-net" x="${L.net[0]}" y="${L.net[1]}">${L.netText}</text>`;
+L.rails.forEach(r=>{const m=r.c==='ci'?'vtg':r.c==='mon'?'vtm':'vt';s+=`<path class="v-rail ${r.c}" d="${rounded(r.p)}" marker-end="url(#${m})"/>`;if(r.port)s+=`<text class="v-port" x="${r.port[1]}" y="${r.port[2]}" text-anchor="${r.port[3]||'middle'}">${r.port[0]}</text>`;});
+L.labels.forEach(([t,x,y,a])=>{s+=`<text class="v-label" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;});
+const [ax,ay]=L.actor;
+s+=`<circle cx="${ax}" cy="${ay}" r="31" fill="#fff" stroke="#c3cfdb" stroke-width="1.6"/><g fill="none" stroke="#10283f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(${ax-15},${ay-15}) scale(1.25)">${PERSON}</g><text class="v-run" x="${ax}" y="${ay+56}" text-anchor="middle">Navegador</text>`;
+const [gx,gy]=L.gh;
+s+=`<rect x="${gx-85}" y="${gy-48}" width="170" height="96" rx="16" fill="#12ab6d"/><g fill="none" stroke="#10283f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(${gx-11},${gy-38})">${CI}</g><text x="${gx}" y="${gy+10}" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">GitHub Actions</text><text x="${gx}" y="${gy+32}" text-anchor="middle" font-size="14" font-weight="500" fill="#14344f">merge na develop</text>`;
+Object.keys(VM).forEach(id=>{s+=card(id,L);});
+L.total.forEach(([x,y,t])=>{s+=`<text class="v-total" x="${x}" y="${y}">${bold(t)}</text>`;});
+svg.innerHTML=s;
+}
+desenhar();
+addEventListener('resize',desenhar);
 }
 </script>
 </body>
