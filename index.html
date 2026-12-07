@@ -262,13 +262,13 @@ Promise.race([ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{draw();fromHa
 <script>
 {
 // Slide 2: as 5 VMs do deploy, com a configuração de cada uma neste PC.
-// pico = memória usada no pico, medida no teste da pergunta à IA (cada VM sozinha, sem memória de troca)
+// pico = maior memória usada, medida pelo Prometheus (monitor) em 07/12/2026 com as 5 VMs ligadas e 3 perguntas novas à IA
 const VM={
-front:{nome:'Front',ip:'10.10.10.6',spec:'1 vCPU · 1 GB',roda:'nginx com o site (Vue)',porque:'só entrega arquivos prontos',pico:'291 MB',pct:30,disco:'disco 80 GB · usa 15',ci:true,cor:'#16b46c'},
-back:{nome:'Back',ip:'10.10.10.5',spec:'2 vCPU · 2 GB',roda:'Django + gunicorn (3 × 4)',porque:'login, upload e rede neural',pico:'661 MB',pct:40,disco:'disco 80 GB · usa 16',ci:true,cor:'#16b46c'},
-ia:{nome:'IA',ip:'10.10.10.7',spec:'4 vCPU · 5 GB',roda:'Ollama: bge-m3 e qwen2.5:3b',porque:'os 2 modelos ocupam ~4 GB',pico:'3.941 MB',pct:90,disco:'disco 80 GB · usa 21',cor:'#21507f'},
-banco:{nome:'Banco',ip:'10.10.10.8',spec:'1 vCPU · 1,5 GB',roda:'2 Postgres em Docker',porque:'documentos e usuários',pico:'469 MB',pct:32,disco:'disco 80 GB · usa 15',cor:'#21507f'},
-mon:{nome:'Monitor',ip:'10.10.10.9',spec:'1 vCPU · 1 GB',roda:'Prometheus e Grafana',porque:'vigia as outras 4 VMs',pico:'656 MB',pct:68,disco:'disco 20 GB · usa 5',cor:'#8a9bb0'}
+front:{nome:'Front',ip:'10.10.10.6',spec:'1 vCPU · 1 GB',roda:'nginx com o site (Vue)',porque:'só entrega arquivos prontos',pico:'474 MB',pct:50,disco:'disco 80 GB · usa 15',ci:true,cor:'#16b46c'},
+back:{nome:'Back',ip:'10.10.10.5',spec:'2 vCPU · 2 GB',roda:'Django + gunicorn (3 × 4)',porque:'login, upload e rede neural',pico:'700 MB',pct:43,disco:'disco 80 GB · usa 16',ci:true,cor:'#16b46c'},
+ia:{nome:'IA',ip:'10.10.10.7',spec:'4 vCPU · 5 GB',roda:'Ollama: bge-m3 e qwen2.5:3b',porque:'os 2 modelos ocupam ~3,3 GB',pico:'3.957 MB',pct:90,disco:'disco 80 GB · usa 20',cor:'#21507f'},
+banco:{nome:'Banco',ip:'10.10.10.8',spec:'1 vCPU · 1,5 GB',roda:'2 Postgres em Docker',porque:'documentos e usuários',pico:'525 MB',pct:36,disco:'disco 80 GB · usa 15',cor:'#21507f'},
+mon:{nome:'Monitor',ip:'10.10.10.9',spec:'1 vCPU · 1 GB',roda:'Prometheus e Grafana',porque:'vigia as outras 4 VMs',pico:'826 MB',pct:86,disco:'disco 20 GB · usa 5',cor:'#8a9bb0'}
 };
 const LAY={
 w:{box:[1600,900],cw:280,ch:250,
@@ -289,7 +289,7 @@ w:{box:[1600,900],cw:280,ch:250,
   {c:'mon',p:[[1120,532],[1120,475]],tip:1}],
  netText:'Rede NAT akavision-net · 10.10.10.0/24 · cada VM só aceita quem precisa dela',
  labels:[['deploy',127,578,'start'],['automático',127,597,'start'],['o monitor lê cada VM a cada 15 s',930,556,'start']],
- total:[[230,876,'Total: <b>10,5 GB</b> dos 16 GB (sobram 5,5 GB para o Windows) · <b>9 vCPUs</b> nas 8 threads do processador']]},
+ total:[[230,876,'Total: <b>10,5 GB</b> dos 16 GB · <b>9 vCPUs</b> nas 8 threads · picos medidos pelo monitor em 07/12']]},
 t:{box:[900,1600],cw:380,ch:250,
  title:[30,64],sub:[30,98],host:[[30,140,'PC do grupo · Ryzen 5 1400 · 16 GB · SSD'],[30,164,'Windows 10 + VirtualBox 7.2']],
  frame:[25,186,850,1300],net:[50,224],
@@ -308,7 +308,7 @@ t:{box:[900,1600],cw:380,ch:250,
   {c:'mon',p:[[866,640],[755,640]],tip:1}],
  netText:'Rede NAT akavision-net · 10.10.10.0/24',
  labels:[['deploy',245,662,'start'],['lê cada VM a cada 15 s',470,1190,'start']],
- total:[[30,1530,'Total: <b>10,5 GB</b> dos 16 GB'],[30,1556,'<b>9 vCPUs</b> nas 8 threads do processador']]}
+ total:[[30,1530,'Total: <b>10,5 GB</b> dos 16 GB'],[30,1556,'<b>9 vCPUs</b> nas 8 threads do processador'],[30,1582,'Picos medidos pelo monitor em 07/12']]}
 };
 const f1=n=>Math.round(n*10)/10;
 function rounded(pts,r=12){
