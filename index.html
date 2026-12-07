@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxo DevOps AkaVision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE the professor's "Desenvolvimento != DevOps" flow, kept only to what the project really runs
+   IDEA development inside a dashed frame, the DevOps practices outside it, wired the way the repos wire them
+   PICTURE white cards for development, solid navy and green blocks for the practices, thin rails between them
+   COLOUR the same navy and green as the infinity loop, on the same cool pale surface
+   TYPE Outfit 600 for names, 500 for the one-line detail
+   LAYOUT 16:9 slide fitted to the screen; a phone held upright gets the flow running top to bottom */
+:root{color-scheme:light;--bg:#eef2f6;--navy:#10283f;--navy-2:#21507f;--green:#16b46c;--ink-2:#55687b;--line:#10283f;--card-line:#c3cfdb;--frame:#9cadbf}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:var(--bg);background-image:radial-gradient(120% 95% at 50% 46%,#fbfcfd 0%,#f1f4f8 58%,#e4eaf0 100%);font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);-webkit-tap-highlight-color:transparent}
+svg{display:block;height:auto;user-select:none;-webkit-user-select:none}
+.w svg{width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9))}
+.t svg{width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16))}
+text{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
+.frame{fill:#ffffff;fill-opacity:.38;stroke:var(--frame);stroke-width:1.6;stroke-dasharray:9 7}
+.legend{font-size:17px;font-weight:500;fill:var(--ink-2)}
+.head{font-size:18px;font-weight:600;fill:var(--navy)}
+.head-ico{fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.edge{fill:none;stroke:var(--line);stroke-width:2.2;stroke-opacity:.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .35s cubic-bezier(.16,1,.3,1)}
+.edge.link{stroke-opacity:.32}
+.node{cursor:pointer;outline:none;transition:opacity .35s cubic-bezier(.16,1,.3,1)}
+.box{transition:stroke .2s}
+.dev .box{fill:#ffffff;stroke:var(--card-line);stroke-width:1.6}
+.support .box{fill:#ffffff;stroke-width:2.2}
+.support.green .box{stroke:var(--green)}
+.support.navy .box{stroke:var(--navy-2)}
+.dev:hover .box,.support:hover .box{stroke:#6f8399}
+.hl{fill:#ffffff;opacity:0;pointer-events:none;transition:opacity .2s}
+.core:not(.dim):hover .hl{opacity:.12}
+.title{font-weight:600;fill:var(--navy)}
+.sub{font-weight:500;fill:var(--ink-2)}
+.core.navy .title{fill:#ffffff}
+.core.navy .sub{fill:#c9d6e4}
+.core.green .sub{fill:#14344f}
+.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.core.navy .ico{stroke:#ffffff}
+.core.green .ico{stroke:var(--navy)}
+.actor .disc{fill:#ffffff;stroke:var(--card-line);stroke-width:1.6}
+.actor .ico{stroke:var(--navy)}
+.ring{fill:none;stroke:var(--green);stroke-width:3;opacity:0;pointer-events:none}
+.node:focus-visible .ring{opacity:1}
+.dim{opacity:.2}
+.in{transform-box:fill-box;transform-origin:center}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+.intro .in{animation:rise .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms)}
+.intro .rails{animation:show .8s cubic-bezier(.16,1,.3,1) .75s both}
+@media (prefers-reduced-motion:reduce){.intro .in,.intro .rails{animation:none}.edge,.node,.box,.hl{transition:none}}
+</style>
+</head>
+<body class="w">
+<svg id="flow" role="group" aria-label="Fluxo do AkaVision: problema do cliente, requisitos, product backlog, sprint backlog e version control dentro do desenvolvimento; depois CI com Teste, Deploy nas VMs e Observability"></svg>
+<script>
+{
+// w: slide deitado 1600x900; t: celular em pé 900x1600
+const BOX={w:[1600,900],t:[900,1600]};
+// sem BD e Docs a coluna da direita ficou vazia no celular: desloca a cena para centralizar
+const SHIFT={w:[0,48],t:[80,55]};
+const SIZE={actor:[112,0],dev:[140,104],core:[196,88],support:[196,74]};
+// só o que o projeto tem; ficaram de fora QA, teste de sistema, MVP, proposta de solução, BD e docs
+const NODES={
+prob:{kind:'actor',title:['Problema','do cliente'],w:[70,372],t:[520,66]},
+req:{kind:'dev',title:['Requisitos'],sub:'RF, RNF e D',w:[225,380],t:[520,290]},
+pb:{kind:'dev',title:['Product','Backlog'],sub:'Épicos e stories',w:[400,380],t:[520,440]},
+sb:{kind:'dev',title:['Sprint','Backlog'],sub:'Tasks AKA-XX',w:[575,380],t:[520,590]},
+vc:{kind:'dev',title:['Version','control'],sub:'GitHub',w:[765,380],t:[520,790]},
+ci:{kind:'core',tone:'green',icon:'ci',title:['CI'],sub:'GitHub Actions e Sonar',w:[985,380],t:[520,1000]},
+te:{kind:'core',tone:'navy',icon:'test',title:['Teste'],sub:'Unitário e integração',w:[985,600],t:[232,1000]},
+dep:{kind:'core',tone:'green',icon:'deploy',title:['Deploy'],sub:'Automático na develop',w:[1220,380],t:[520,1200]},
+vms:{kind:'support',tone:'green',title:['VMs'],sub:'back, front, IA, monitor',w:[1220,600],t:[232,1200]},
+obs:{kind:'core',tone:'green',icon:'obs',title:['Observability'],sub:'Prometheus e Grafana',w:[1458,380],t:[520,1410]}
+};
+const RAMP={ci:['#0d9a6a','#12ab6d'],dep:['#12ab6d','#19bd74'],obs:['#19bd74','#3dd18b'],te:['#15365a','#21507f']};
+const ICON={
+req:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/>',
+test:'<path d="M9 3h6"/><path d="M10 3v6.5L4.8 18.6A1.6 1.6 0 0 0 6.2 21h11.6a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3"/><path d="M7.2 15h9.6"/>',
+ci:'<path d="M20 12a8 8 0 0 1-13.7 5.6"/><path d="M4 12a8 8 0 0 1 13.7-5.6"/><path d="M18 2.8v4h-4"/><path d="M6 21.2v-4h4"/>',
+deploy:'<path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 14v4.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V14"/>',
+obs:'<path d="M2.5 12h4.5l2.5-6.5 5 13 2.5-6.5h4.5"/>',
+person:'<circle cx="12" cy="7.5" r="3.6"/><path d="M4.8 20.5a7.2 7.2 0 0 1 14.4 0"/>'
+};
+// moldura do desenvolvimento e os títulos das colunas
+const FRAME={
+w:{x:140,y:178,w:722,h:342,legend:[140,164],heads:[{x:400,y:228,anchor:'middle',text:'Requirement Tracking',icon:true},{x:765,y:228,anchor:'middle',text:'Version control'}]},
+t:{x:150,y:160,w:490,h:710,legend:[150,146],heads:[{x:172,y:206,anchor:'start',text:'Requirement Tracking',icon:true},{x:172,y:716,anchor:'start',text:'Version control'}]}
+};
+let L='w';
+const P=id=>NODES[id][L];
+function rect(id){const n=NODES[id],[x,y]=P(id),[w,h]=SIZE[n.kind];return {x,y,w,h};}
+// ponto de encaixe de uma ligação na borda do bloco
+function A(id,side){
+const r=rect(id),g=5;
+if(NODES[id].kind==='actor'){const top=r.y-36,bot=r.y+82;return {L:[r.x-40,r.y],R:[r.x+40,r.y],T:[r.x,top],B:[r.x,bot]}[side];}
+return {L:[r.x-r.w/2-g,r.y],R:[r.x+r.w/2+g,r.y],T:[r.x,r.y-r.h/2-g],B:[r.x,r.y+r.h/2+g]}[side];
+}
+// main: o caminho principal; link: o bloco usa o outro
+const EDGES=[
+{a:'prob',b:'req',type:'main',w:()=>[A('prob','R'),A('req','L')],t:()=>[A('prob','B'),A('req','T')]},
+{a:'req',b:'pb',type:'main',w:()=>[A('req','R'),A('pb','L')],t:()=>[A('req','B'),A('pb','T')]},
+{a:'pb',b:'sb',type:'main',w:()=>[A('pb','R'),A('sb','L')],t:()=>[A('pb','B'),A('sb','T')]},
+{a:'sb',b:'vc',type:'main',w:()=>[A('sb','R'),A('vc','L')],t:()=>[A('sb','B'),A('vc','T')]},
+{a:'vc',b:'ci',type:'main',w:()=>[A('vc','R'),A('ci','L')],t:()=>[A('vc','B'),A('ci','T')]},
+{a:'ci',b:'dep',type:'main',w:()=>[A('ci','R'),A('dep','L')],t:()=>[A('ci','B'),A('dep','T')]},
+{a:'dep',b:'obs',type:'main',w:()=>[A('dep','R'),A('obs','L')],t:()=>[A('dep','B'),A('obs','T')]},
+{a:'ci',b:'te',type:'link',w:()=>[A('ci','B'),A('te','T')],t:()=>[A('ci','L'),A('te','R')]},
+{a:'dep',b:'vms',type:'link',w:()=>[A('dep','B'),A('vms','T')],t:()=>[A('dep','L'),A('vms','R')]},
+{a:'vms',b:'obs',type:'link',arrow:true,w:()=>[A('vms','R'),[P('obs')[0],P('vms')[1]],A('obs','B')],t:()=>[A('vms','B'),[P('vms')[0],P('obs')[1]],A('obs','L')]}
+];
+const ORDER=['geral','prob','req','pb','sb','vc','ci','te','dep','vms','obs'];
+const f1=n=>Math.round(n*10)/10;
+function rounded(pts,r=14){
+let d=`M${f1(pts[0][0])},${f1(pts[0][1])}`;
+for(let i=1;i<pts.length-1;i++){
+const p0=pts[i-1],p1=pts[i],p2=pts[i+1];
+const d1=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),d2=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),k=Math.min(r,d1/2,d2/2);
+const a=[p1[0]+(p0[0]-p1[0])*k/d1,p1[1]+(p0[1]-p1[1])*k/d1],b=[p1[0]+(p2[0]-p1[0])*k/d2,p1[1]+(p2[1]-p1[1])*k/d2];
+d+=`L${f1(a[0])},${f1(a[1])}Q${f1(p1[0])},${f1(p1[1])} ${f1(b[0])},${f1(b[1])}`;
+}
+const e=pts[pts.length-1];
+return d+`L${f1(e[0])},${f1(e[1])}`;
+}
+const ctx=document.createElement('canvas').getContext('2d');
+const width=(t,fs,wt)=>{ctx.font=`${wt} ${fs}px Outfit, system-ui, sans-serif`;return ctx.measureText(t).width;};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+// nome e detalhe empilhados e centrados no bloco
+function label(n,x,y){
+const fs={dev:20,core:22,support:20,actor:18}[n.kind],sfs=15,lh=fs*1.15;
+const total=n.title.length*lh+(n.sub?6+sfs*1.2:0);
+let top=y-total/2,out='';
+n.title.forEach((line,i)=>{
+const cy=top+lh*(i+.5);
+if(n.icon&&i===0){
+const tw=width(line,fs,600),iz=24,gap=9,gw=iz+gap+tw,x0=x-gw/2;
+out+=`<g class="ico" transform="translate(${f1(x0)},${f1(cy-iz/2)})">${ICON[n.icon]}</g>`;
+out+=`<text class="title" x="${f1(x0+iz+gap)}" y="${f1(cy)}" font-size="${fs}" dominant-baseline="central">${esc(line)}</text>`;
+}else out+=`<text class="title" x="${f1(x)}" y="${f1(cy)}" font-size="${fs}" text-anchor="middle" dominant-baseline="central">${esc(line)}</text>`;
+});
+if(n.sub) out+=`<text class="sub" x="${f1(x)}" y="${f1(top+n.title.length*lh+6+sfs*.6)}" font-size="${sfs}" text-anchor="middle" dominant-baseline="central">${esc(n.sub)}</text>`;
+return out;
+}
+function node(id,i){
+const n=NODES[id],{x,y,w,h}=rect(id);
+const cls=`node ${n.kind}${n.tone?' '+n.tone:''}`;
+const aria=esc(n.title.join(' ')+(n.sub?', '+n.sub:''));
+let inner='';
+if(n.kind==='actor'){
+inner=`<rect class="ring" x="${x-46}" y="${y-42}" width="92" height="130" rx="16"/><circle class="disc" cx="${x}" cy="${y}" r="31"/><g class="ico" transform="translate(${x-15},${y-15}) scale(1.25)">${ICON.person}</g>`+label(n,x,y+58);
+}else{
+const r=n.kind==='dev'?14:16,fill=n.kind==='core'?` fill="url(#g-${id})"`:'';
+inner=`<rect class="ring" x="${x-w/2-6}" y="${y-h/2-6}" width="${w+12}" height="${h+12}" rx="${r+5}"/><rect class="box" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}"${fill}/>`+(n.kind==='core'?`<rect class="hl" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${r}"/>`:'')+label(n,x,y);
+}
+return `<g class="${cls}" data-id="${id}" tabindex="0" role="button" aria-label="${aria}"><g class="in" style="--i:${i}">${inner}</g></g>`;
+}
+const svg=document.getElementById('flow');
+let cur='geral',first=true;
+const pick=()=>innerWidth<700&&innerHeight>innerWidth?'t':'w';
+function draw(){
+L=pick();
+document.body.className=L;
+const [W,H]=BOX[L];
+const [sx,sy]=SHIFT[L];
+svg.setAttribute('viewBox',`${-sx} ${-sy} ${W} ${H}`);
+const F=FRAME[L];
+let defs=`<marker id="tip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#10283f" fill-opacity=".55"/></marker>`;
+for(const [id,[a,b]] of Object.entries(RAMP)) defs+=`<linearGradient id="g-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+// luz de fundo: azul atrás do desenvolvimento, verde atrás das práticas
+const glowA=L==='w'?[500,350,520]:[395,515,520],glowB=L==='w'?[1220,420,560]:[470,1180,600];
+defs+=`<radialGradient id="glow-a" gradientUnits="userSpaceOnUse" cx="${glowA[0]}" cy="${glowA[1]}" r="${glowA[2]}"><stop offset="0" stop-color="#21507f" stop-opacity=".11"/><stop offset="1" stop-color="#21507f" stop-opacity="0"/></radialGradient><radialGradient id="glow-b" gradientUnits="userSpaceOnUse" cx="${glowB[0]}" cy="${glowB[1]}" r="${glowB[2]}"><stop offset="0" stop-color="#19bd74" stop-opacity=".13"/><stop offset="1" stop-color="#19bd74" stop-opacity="0"/></radialGradient>`;
+let back=`<circle cx="${glowA[0]}" cy="${glowA[1]}" r="${glowA[2]}" fill="url(#glow-a)"/><circle cx="${glowB[0]}" cy="${glowB[1]}" r="${glowB[2]}" fill="url(#glow-b)"/>`;
+back+=`<rect class="frame" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" rx="22"/><text class="legend" x="${F.legend[0]}" y="${F.legend[1]}">Desenvolvimento</text>`;
+for(const hd of F.heads){
+if(hd.icon){
+const tw=width(hd.text,18,600),gw=22+8+tw,x0=hd.anchor==='middle'?hd.x-gw/2:hd.x;
+back+=`<g class="head-ico" transform="translate(${f1(x0)},${hd.y-11}) scale(${22/24})">${ICON.req}</g><text class="head" x="${f1(x0+30)}" y="${hd.y}" dominant-baseline="central">${esc(hd.text)}</text>`;
+}else back+=`<text class="head" x="${hd.x}" y="${hd.y}" text-anchor="${hd.anchor}" dominant-baseline="central">${esc(hd.text)}</text>`;
+}
+let rails='';
+EDGES.forEach((e,i)=>{
+const marker=(e.type==='main'||e.arrow)?' marker-end="url(#tip)"':'';
+rails+=`<path class="edge ${e.type}" data-e="${i}" d="${rounded(e[L]())}"${marker}/>`;
+});
+const nodes=ORDER.slice(1).map((id,i)=>node(id,i)).join('');
+svg.innerHTML=`<defs>${defs}</defs><g aria-hidden="true">${back}</g><g class="rails" aria-hidden="true">${rails}</g><g>${nodes}</g>`;
+if(first){first=false;svg.classList.add('intro');setTimeout(()=>svg.classList.remove('intro'),2200);}
+apply();
+}
+// em destaque: o bloco escolhido, os blocos ligados a ele e as ligações entre eles
+function apply(){
+const near=new Set([cur]),on=new Set();
+if(cur!=='geral') EDGES.forEach((e,i)=>{if(e.a===cur||e.b===cur){on.add(String(i));near.add(e.a);near.add(e.b);}});
+svg.querySelectorAll('.node').forEach(el=>{const id=el.dataset.id;el.classList.toggle('dim',cur!=='geral'&&!near.has(id));el.setAttribute('aria-pressed',String(id===cur));});
+svg.querySelectorAll('.edge').forEach(el=>el.classList.toggle('dim',cur!=='geral'&&!on.has(el.dataset.e)));
+}
+function go(id,push=true){
+if(!ORDER.includes(id)||id===cur) return;
+cur=id;apply();
+if(push&&location.hash.slice(1)!==(id==='geral'?'':id)){try{history.replaceState(null,'',id==='geral'?location.href.split('#')[0]:'#'+id);}catch(e){}}
+}
+function stepBy(n){go(ORDER[(ORDER.indexOf(cur)+n+ORDER.length)%ORDER.length]);}
+function fromHash(){const h=location.hash.slice(1);go(NODES[h]?h:'geral',false);}
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.node');go(g&&g.dataset.id!==cur?g.dataset.id:'geral');});
+svg.addEventListener('keydown',ev=>{const g=ev.target.closest('.node');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();go(g.dataset.id===cur?'geral':g.dataset.id);}});
+document.addEventListener('keydown',ev=>{
+if(ev.altKey||ev.ctrlKey||ev.metaKey) return;
+if(ev.key==='ArrowRight'||ev.key==='ArrowDown'||ev.key==='PageDown'){ev.preventDefault();stepBy(1);}
+else if(ev.key==='ArrowLeft'||ev.key==='ArrowUp'||ev.key==='PageUp'){ev.preventDefault();stepBy(-1);}
+else if(ev.key==='Escape') go('geral');
+});
+addEventListener('hashchange',fromHash);
+addEventListener('resize',()=>{if(pick()!==L) draw();});
+const ready=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('600 21px Outfit'),document.fonts.load('500 14px Outfit')]).catch(()=>{}):Promise.resolve();
+Promise.race([ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{draw();fromHash();});
+}
+</script>
+</body>
+</html>
