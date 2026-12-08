@@ -150,6 +150,8 @@ const EDGES=[
 {a:'ci',b:'dep',type:'main',w:()=>[A('ci','R'),A('dep','L')],t:()=>[A('ci','B'),A('dep','T')]},
 {a:'dep',b:'obs',type:'main',w:()=>[A('dep','R'),A('obs','L')],t:()=>[A('dep','B'),A('obs','T')]},
 {a:'ci',b:'te',type:'link',w:()=>[A('ci','B'),A('te','T')],t:()=>[A('ci','L'),A('te','R')]},
+// o teste confere o requisito: o revisor só aprova com cada regra do card testada
+{a:'req',b:'te',type:'link',w:()=>[A('req','B'),[P('req')[0],P('te')[1]],A('te','L')],t:()=>[A('req','L'),[312,P('req')[1]],[312,A('te','T')[1]]]},
 {a:'dep',b:'vms',type:'link',w:()=>[A('dep','B'),A('vms','T')],t:()=>[A('dep','L'),A('vms','R')]},
 {a:'vms',b:'obs',type:'link',arrow:true,w:()=>[A('vms','R'),[P('obs')[0],P('vms')[1]],A('obs','B')],t:()=>[A('vms','B'),[P('vms')[0],P('obs')[1]],A('obs','L')]}
 ];
