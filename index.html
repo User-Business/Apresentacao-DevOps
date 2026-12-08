@@ -86,6 +86,74 @@ text{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
 .v-label{font-size:14px;font-weight:500;fill:var(--ink-2)}
 .v-total{font-size:16px;font-weight:500;fill:var(--ink-2)}
 .v-total b{font-weight:600}
+.jumps{position:absolute;right:16px;bottom:14px;display:flex;gap:8px}
+.jumps .jump{position:static}
+/* Slide 3: monitoramento. HTML num palco 16:9 (9:16 no celular) que escala como os SVGs:
+   --u é 1 px do desenho de 1600 (ou 900) de largura */
+#monitoramento .m-stage{width:min(100%,calc(100vh*16/9));width:min(100%,calc(100dvh*16/9));aspect-ratio:16/9;container-type:inline-size}
+.t #monitoramento .m-stage{width:min(100%,calc(100vh*9/16));width:min(100%,calc(100dvh*9/16));aspect-ratio:9/16}
+.m-in{--u:calc(100cqw/1600);height:100%;padding:calc(40*var(--u)) calc(70*var(--u)) calc(56*var(--u));display:grid;grid-template-rows:auto 1fr auto;gap:calc(20*var(--u))}
+.t #monitoramento{height:auto;min-height:100vh;min-height:100dvh}
+.t #monitoramento .m-stage{aspect-ratio:auto}
+.t .m-in{height:auto;grid-template-rows:auto;--u:calc(100cqw/900);padding:calc(44*var(--u)) calc(28*var(--u)) calc(72*var(--u));gap:calc(16*var(--u))}
+.m-in h2{margin:0;font-size:calc(30*var(--u));font-weight:600;line-height:1.2}
+.m-in p{margin:0}
+.m-lead{font-size:calc(17*var(--u));font-weight:500;color:var(--ink-2);margin-top:calc(8*var(--u))!important}
+.m-note{font-size:calc(14*var(--u));font-weight:500;color:var(--ink-2);margin-top:calc(6*var(--u))!important}
+.m-note b{font-weight:600;color:var(--navy)}
+.m-cols{display:grid;grid-template-columns:1fr 1.22fr 1fr;gap:calc(20*var(--u));min-height:0}
+.t .m-cols{grid-template-columns:1fr}
+.m-card{position:relative;overflow:hidden;background:#fff;border:1.6px solid var(--card-line);border-radius:calc(16*var(--u));padding:calc(24*var(--u)) calc(22*var(--u)) calc(18*var(--u));display:flex;flex-direction:column;gap:calc(12*var(--u))}
+.t .m-card{padding:calc(20*var(--u)) calc(22*var(--u)) calc(16*var(--u));gap:calc(10*var(--u))}
+.m-card::before{content:"";position:absolute;left:0;top:0;right:0;height:calc(6*var(--u));background:var(--c,var(--green))}
+.m-card h3{margin:0;font-size:calc(22*var(--u));font-weight:600;display:flex;align-items:baseline;justify-content:space-between;gap:calc(10*var(--u))}
+.m-card h3 small{font-size:calc(14*var(--u));font-weight:500;color:var(--ink-2)}
+.m-k{font-size:calc(14*var(--u));font-weight:600;color:var(--navy)}
+.m-s{font-size:calc(13*var(--u));font-weight:500;color:var(--ink-2);line-height:1.3}
+.m-src{display:grid;grid-template-columns:auto 1fr;column-gap:calc(12*var(--u));row-gap:calc(9*var(--u));align-items:baseline}
+.t .m-src{row-gap:calc(5*var(--u))}
+.m-src .m-k{color:var(--navy-2)}
+.m-pipe{display:flex;align-items:center;flex-wrap:wrap;gap:calc(7*var(--u));font-size:calc(13*var(--u));font-weight:500;color:var(--ink-2)}
+.m-br{flex-basis:100%;height:0}
+.m-pill{padding:calc(5*var(--u)) calc(11*var(--u));border-radius:999px;background:var(--navy);color:#fff;font-size:calc(14*var(--u));font-weight:600}
+.m-pill.g{background:var(--green);color:#fff}
+.m-slo{display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--u))}
+.t .m-slo{grid-template-columns:repeat(4,1fr)}
+.m-slo div{background:#f1f5f9;border-radius:calc(10*var(--u));padding:calc(8*var(--u)) calc(11*var(--u))}
+.m-slo b{display:block;font-size:calc(20*var(--u));font-weight:600;color:#0d8a58;line-height:1.15}
+.m-vms{display:grid;grid-template-columns:auto 1fr auto;column-gap:calc(12*var(--u));row-gap:calc(9*var(--u));align-items:center}
+.m-vms .m-h{font-size:calc(12*var(--u));font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.m-dot{display:inline-block;width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;margin-right:calc(7*var(--u));vertical-align:middle}
+.m-tag{font-size:calc(12*var(--u));font-weight:600;padding:calc(2*var(--u)) calc(9*var(--u));border-radius:999px;background:#e8eef4;color:var(--navy-2);text-align:center}
+.m-tag.mem{background:#fdf1dc;color:#9a6410}
+.m-sub{font-size:calc(15*var(--u));font-weight:600;color:var(--navy);margin-top:calc(2*var(--u))}
+.m-ram{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(5*var(--u))}
+.m-ram div{border-radius:calc(8*var(--u));padding:calc(9*var(--u)) 0;text-align:center;background:#f6ece9;color:#a2412c;font-size:calc(12*var(--u));font-weight:600;line-height:1.25}
+.m-ram div.ok{background:var(--green);color:#fff}
+.m-ram i{display:block;font-style:normal;font-size:calc(17*var(--u))}
+.m-bars{display:grid;grid-template-columns:auto 1fr;column-gap:calc(10*var(--u));row-gap:calc(9*var(--u));align-items:center}
+.m-track{position:relative;height:calc(28*var(--u))}
+.m-bar{height:100%;border-radius:calc(6*var(--u));background:var(--green);display:flex;align-items:center;justify-content:flex-end;padding-right:calc(8*var(--u));color:#fff;font-size:calc(14*var(--u));font-weight:600;white-space:nowrap}
+.m-bar.bad{background:#e0a030}
+.m-goal{position:absolute;top:calc(-4*var(--u));bottom:calc(-4*var(--u));left:55.5%;border-left:2px dashed var(--navy);opacity:.55}
+.m-goal-l{position:relative;height:calc(16*var(--u))}
+.m-goal-l span{position:absolute;left:55.5%;transform:translateX(-50%);font-size:calc(12*var(--u));font-weight:600;color:var(--navy);white-space:nowrap}
+.m-ok{font-size:calc(14*var(--u));font-weight:600;color:#0d8a58}
+.m-rule{margin:0;border-left:calc(4*var(--u)) solid var(--green);padding:calc(2*var(--u)) 0 calc(2*var(--u)) calc(12*var(--u));font-size:calc(16*var(--u));font-weight:500;line-height:1.35;color:var(--navy)}
+.m-al{display:grid;grid-template-columns:auto 1fr;column-gap:calc(10*var(--u));row-gap:calc(9*var(--u));align-items:baseline}
+.m-al .m-k{font-size:calc(13*var(--u));color:var(--navy-2)}
+.m-chips{display:flex;flex-wrap:wrap;gap:calc(6*var(--u))}
+.m-chip{font-size:calc(13*var(--u));font-weight:600;padding:calc(3*var(--u)) calc(10*var(--u));border-radius:999px;background:#fdf1dc;color:#9a6410;border:1px solid #e0a030}
+.m-wd{display:flex;gap:calc(10*var(--u));align-items:center;background:#f1f5f9;border-radius:calc(10*var(--u));padding:calc(8*var(--u)) calc(11*var(--u))}
+.m-wd svg{flex:none;width:calc(22*var(--u));height:calc(22*var(--u))}
+.m-push{margin-top:auto}
+.m-band{display:grid;grid-template-columns:auto repeat(5,1fr);gap:calc(14*var(--u));align-items:start;background:rgba(255,255,255,.6);border:1.6px dashed var(--frame);border-radius:calc(16*var(--u));padding:calc(14*var(--u)) calc(20*var(--u))}
+.t .m-band{grid-template-columns:1fr 1fr;gap:calc(10*var(--u)) calc(14*var(--u))}
+.m-band h3{margin:0;font-size:calc(16*var(--u));font-weight:600;line-height:1.25;max-width:calc(150*var(--u))}
+.t .m-band h3{grid-column:1/-1;max-width:none}
+.m-band .m-k{display:block;color:#0d8a58;font-size:calc(13*var(--u))}
+.m-band .m-s{overflow-wrap:anywhere}
+.m-band .m-s b{font-weight:600;color:var(--navy-2)}
 </style>
 </head>
 <body class="w">
@@ -95,7 +163,83 @@ text{font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
 </section>
 <section class="slide" id="deploy-vms">
 <svg id="vmsvg" role="img" aria-label="Deploy: 5 VMs no VirtualBox de um PC com Ryzen 5 1400 e 16 GB. Front 1 vCPU e 1 GB, back 2 vCPU e 2 GB, IA 4 vCPU e 5 GB, banco 1 vCPU e 1,5 GB, monitor 1 vCPU e 1 GB, todas na rede NAT akavision-net"></svg>
-<a class="jump" href="#fluxo">↑ Fluxo</a>
+<nav class="jumps"><a class="jump" href="#fluxo">↑ Fluxo</a><a class="jump" href="#monitoramento">Monitoramento ↓</a></nav>
+</section>
+<section class="slide" id="monitoramento" aria-label="Monitoramento: o que é coletado, o teste de stress de cada VM e os alertas">
+<div class="m-stage"><div class="m-in">
+<header>
+<h2>Monitoramento: medir antes de dimensionar</h2>
+<p class="m-lead">Prometheus, Alertmanager e Grafana na VM Monitor vigiam as outras VMs pela rede, como o usuário veria</p>
+<p class="m-note">Números do <b>teste de stress de 27/11</b>, feito com 4 VMs (antes de o banco ganhar VM própria), cada uma limitada a 512 MB e 1 vCPU</p>
+</header>
+<div class="m-cols">
+<article class="m-card" style="--c:var(--navy-2)">
+<h3>O que é coletado <small>a cada 15 s</small></h3>
+<div class="m-src">
+<span class="m-k">node-exporter</span><span class="m-s">CPU, memória e disco de cada VM</span>
+<span class="m-k">postgres-exporter</span><span class="m-s">bancos no ar, conexões e tamanho</span>
+<span class="m-k">django-prometheus</span><span class="m-s">requisições, erros 5xx e latência por rota</span>
+<span class="m-k">Django → Ollama</span><span class="m-s">tempo de cada chamada à IA</span>
+<span class="m-k">blackbox</span><span class="m-s">sonda de fora: API, IA e site estão no ar?</span>
+</div>
+<div class="m-pipe"><span class="m-pill">Prometheus</span>regras →<span class="m-pill">Alertmanager</span><i class="m-br"></i><span class="m-pill g">Grafana</span>painel com as métricas e os alertas</div>
+<p class="m-k">Metas (SLOs)</p>
+<div class="m-slo">
+<div><b>99,5%</b><span class="m-s">API no ar no expediente</span></div>
+<div><b>&lt; 500 ms</b><span class="m-s">p95 das telas comuns</span></div>
+<div><b>&lt; 10 s</b><span class="m-s">resposta da IA (D15)</span></div>
+<div><b>&lt; 1%</b><span class="m-s">erros 5xx</span></div>
+</div>
+<p class="m-s m-push">LGPD: nenhuma métrica tem usuário, e-mail ou texto da pergunta, e o <b>/metrics</b> não é publicado para fora.</p>
+</article>
+<article class="m-card" style="--c:var(--green)">
+<h3>Teste de stress <small>k6 até quebrar</small></h3>
+<div class="m-vms">
+<span class="m-h">VM</span><span class="m-h">Quebrou com</span><span class="m-h">Acaba antes</span>
+<span class="m-k"><i class="m-dot" style="background:#16b46c"></i>Front</span><span class="m-s">~300 usuários, sem nenhum erro</span><span class="m-tag">CPU</span>
+<span class="m-k"><i class="m-dot" style="background:#e0a030"></i>Back</span><span class="m-s">~26 usuários navegando juntos</span><span class="m-tag">CPU</span>
+<span class="m-k"><i class="m-dot" style="background:#d0573f"></i>IA</span><span class="m-s">1ª pergunta: processo morto 121 vezes</span><span class="m-tag mem">Memória</span>
+<span class="m-k"><i class="m-dot" style="background:#16b46c"></i>Monitor</span><span class="m-s">~80 painéis abertos ao mesmo tempo</span><span class="m-tag mem">Memória</span>
+</div>
+<p class="m-sub">Memória decide se a IA funciona</p>
+<div class="m-ram">
+<div>512 MB<i>✗</i></div><div>1 GB<i>✗</i></div><div>1,5 GB<i>✗</i></div><div>2 GB<i>✗</i></div><div>3 GB<i>✗</i></div><div class="ok">4 GB<i>✓</i></div>
+</div>
+<p class="m-sub">CPU decide a velocidade da resposta</p>
+<div>
+<div class="m-bars">
+<span></span><div class="m-goal-l"><span>meta D15: 10 s</span></div>
+<span class="m-k">1 vCPU</span><div class="m-track"><div class="m-bar bad" style="width:91%">16,4 s</div><i class="m-goal"></i></div>
+<span class="m-k">2 vCPU</span><div class="m-track"><div class="m-bar" style="width:38.3%">6,9 s</div><i class="m-goal"></i></div>
+<span class="m-k">4 vCPU</span><div class="m-track"><div class="m-bar" style="width:18.3%">3,3 s</div><i class="m-goal"></i></div>
+</div>
+</div>
+<p class="m-ok m-push">Por isso a VM da IA tem 4 vCPU e 5 GB no deploy</p>
+</article>
+<article class="m-card" style="--c:#e0a030">
+<h3>Alertas <small>28 regras por VM</small></h3>
+<p class="m-rule">Cada VM tem alerta no recurso que acabou primeiro no teste, com o limite tirado do próprio teste.</p>
+<div class="m-al">
+<span class="m-k">FrontCpuAlta</span><span class="m-s">CPU &gt; 80% por 5 min</span>
+<span class="m-k">BackCpuAlta</span><span class="m-s">CPU &gt; 85% por 5 min</span>
+<span class="m-k">IaMemoriaNoLimite</span><span class="m-s">menos de 8% livre por 2 min</span>
+<span class="m-k">MonitorMemoriaAlta</span><span class="m-s">memória &gt; 85% por 5 min</span>
+</div>
+<p class="m-s">Validadas com <b>promtool</b>. Durante o stress do back, estes dispararam de verdade:</p>
+<div class="m-chips"><span class="m-chip">ApiForaDoAr</span><span class="m-chip">ApiLenta</span><span class="m-chip">ApiMuitoLenta</span></div>
+<div class="m-wd m-push"><svg viewBox="0 0 24 24" fill="none" stroke="#16b46c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12h4.5l2.5-6.5 5 13 2.5-6.5h4.5"/></svg><span class="m-s"><b class="m-k">Watchdog</b> fica sempre disparado: se parar de chegar, quem caiu foi o próprio monitor.</span></div>
+</article>
+</div>
+<div class="m-band">
+<h3>Do pedido do cliente ao alerta</h3>
+<div><span class="m-k">D1 · IA local, sem API externa</span><span class="m-s"><b>OllamaForaDoAr</b>, <b>IaVmSemMemoriaParaOModelo</b></span></div>
+<div><span class="m-k">D15 · busca em menos de 2 s</span><span class="m-s"><b>ApiMuitoLenta</b> (p95 &gt; 2 s), <b>BackLoginLento</b></span></div>
+<div><span class="m-k">D15 · IA em menos de 10 s</span><span class="m-s"><b>IaLenta</b> (&gt; 10 s), <b>IaMuitoLenta</b> (&gt; 30 s)</span></div>
+<div><span class="m-k">US-28 · login anormal e download em massa</span><span class="m-s"><b>PossivelForcaBruta</b>, <b>MuitasExportacoesDeDadosPessoais</b></span></div>
+<div><span class="m-k">LGPD · dados protegidos</span><span class="m-s">portas de métricas só abertas para o IP do monitor</span></div>
+</div>
+</div></div>
+<a class="jump" href="#deploy-vms">↑ VMs</a>
 </section>
 <script>
 {
@@ -247,7 +391,7 @@ if(push&&location.hash.slice(1)!==(id==='geral'?'':id)){try{history.replaceState
 }
 function stepBy(n){go(ORDER[(ORDER.indexOf(cur)+n+ORDER.length)%ORDER.length]);}
 function fromHash(){const h=location.hash.slice(1);go(NODES[h]?h:'geral',false);}
-svg.addEventListener('click',ev=>{const g=ev.target.closest('.node');go(g&&g.dataset.id!==cur?g.dataset.id:'geral');if(g&&g.dataset.id==='vms') document.getElementById('deploy-vms').scrollIntoView();});
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.node');go(g&&g.dataset.id!==cur?g.dataset.id:'geral');if(g&&g.dataset.id==='vms') document.getElementById('deploy-vms').scrollIntoView();if(g&&g.dataset.id==='obs') document.getElementById('monitoramento').scrollIntoView();});
 svg.addEventListener('keydown',ev=>{const g=ev.target.closest('.node');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();go(g.dataset.id===cur?'geral':g.dataset.id);}});
 document.addEventListener('keydown',ev=>{
 if(ev.altKey||ev.ctrlKey||ev.metaKey) return;
